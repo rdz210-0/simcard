@@ -104,11 +104,11 @@
                                 <div
                                     class="bg-white dark:bg-[#1a1f36] rounded-xl border border-[#e5e7eb] dark:border-gray-700 shadow-sm p-6 flex flex-col items-center text-center">
                                     <div class="relative group">
-                                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 mb-4 ring-4 ring-background-light dark:ring-background-dark"
-                                            data-alt="Large user profile photo"
-                                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCVvmSfI45IRWY4-EyreQz2gQevbTOuooaUKgofWPpY4Ux7gJlS_H5UFFb5j7XaHJGNeDNGDK1vdis-NS9S5gaXK_dgo8j_bPw6Ov7almyfhC23U5rk1uhbgmTKqpYQy7z7UeDRUAAQfZNP3ealv56OXlEHZl1VERZK5U0WuYPLI3KVCi5TF9DApCkK6w09BnbViM2m6H_33ACU_nfMG4T2YBRBvKFz8opHDNOMxhNJXwQ0YwvE7K6jkeHNkRAqCP-ORPAoTmxkAcg");'>
+                                        <div id="profile-photo-preview"
+                                            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 mb-4 ring-4 ring-background-light dark:ring-background-dark"
+                                            style='background-image: url("{{ $user->profile?->profile_photo ? asset('storage/' . $user->profile->profile_photo) : 'https://ui-avatars.com/api/?name=' . urlencode($user->name ?? 'User') . '&background=607afb&color=fff' }}");'>
                                         </div>
-                                        <button
+                                        <button type="button" id="trigger-photo-upload"
                                             class="absolute bottom-2 right-2 bg-primary hover:bg-primary/90 text-white p-2 rounded-full shadow-lg transition-all transform hover:scale-105"
                                             title="Ubah Foto">
                                             <span class="material-symbols-outlined text-sm">edit</span>
@@ -123,7 +123,7 @@
                                     </div>
                                     <p class="text-[#5f668c] dark:text-gray-400 text-sm mt-4">JPG, PNG atau GIF.
                                         Maksimal 2MB.</p>
-                                    <button
+                                    <button type="button" id="trigger-photo-upload-alt"
                                         class="mt-6 w-full flex items-center justify-center gap-2 rounded-lg h-10 px-4 border border-[#e5e7eb] dark:border-gray-700 bg-white dark:bg-[#2d3348] text-[#111218] dark:text-white text-sm font-medium hover:bg-gray-50 dark:hover:bg-[#373e56] transition-colors">
                                         <span class="material-symbols-outlined text-lg">upload</span>
                                         <span>Upload Foto Baru</span>
@@ -163,9 +163,11 @@
                                         </button>
                                         <h3 class="text-[#111218] dark:text-white text-xl font-bold">Informasi Pribadi</h3>
                                     </div>
-                                    <form action="{{ route('profile.update') }}" method="POST" class="flex flex-col gap-6"
-                                        id="profile-form">
+                                    <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data"
+                                        class="flex flex-col gap-6" id="profile-form">
                                         @csrf
+                                        <input type="file" name="profile_photo" id="profile_photo_input" class="hidden"
+                                            accept="image/*">
                                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <label class="flex flex-col flex-1">
                                                 <p
@@ -271,14 +273,45 @@
                                             const editIcon = document.getElementById('edit-icon');
                                             const editText = document.getElementById('edit-text');
 
+                                            // Photo upload elements
+                                            const photoInput = document.getElementById('profile_photo_input');
+                                            const triggerBtn = document.getElementById('trigger-photo-upload');
+                                            const triggerBtnAlt = document.getElementById('trigger-photo-upload-alt');
+                                            const photoPreview = document.getElementById('profile-photo-preview');
+
                                             const toggleEdit = (active) => {
-                                                inputs.forEach(input => input.disabled = !active);
+                                                inputs.forEach(input => {
+                                                    if (input !== photoInput) input.disabled = !active;
+                                                });
                                                 formActions.classList.toggle('hidden', !active);
                                                 editBtn.classList.toggle('hidden', active);
                                             };
 
                                             editBtn.addEventListener('click', () => toggleEdit(true));
-                                            cancelBtn.addEventListener('click', () => toggleEdit(false));
+                                            cancelBtn.addEventListener('click', () => {
+                                                toggleEdit(false);
+                                                photoInput.value = ''; // clear selected file on cancel
+                                            });
+
+                                            // Photo trigger
+                                            const handleTrigger = () => photoInput.click();
+                                            triggerBtn.addEventListener('click', handleTrigger);
+                                            triggerBtnAlt.addEventListener('click', handleTrigger);
+
+                                            // Photo preview
+                                            photoInput.addEventListener('change', function () {
+                                                if (this.files && this.files[0]) {
+                                                    const reader = new FileReader();
+                                                    reader.onload = function (e) {
+                                                        photoPreview.style.backgroundImage = `url('${e.target.result}')`;
+                                                    }
+                                                    reader.readAsDataURL(this.files[0]);
+
+                                                    // Show actions if not already showing
+                                                    formActions.classList.remove('hidden');
+                                                    editBtn.classList.add('hidden');
+                                                }
+                                            });
                                         });
                                     </script>
                                 </div>

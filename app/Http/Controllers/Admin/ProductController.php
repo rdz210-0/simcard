@@ -11,9 +11,13 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public function __construct()
+    {
+        $this->middleware('permission:products-view')->only('index');
+        $this->middleware('permission:products-create')->only('create', 'store');
+        $this->middleware('permission:products-edit')->only('edit', 'update');
+        $this->middleware('permission:products-destroy')->only('destroy');
+    }
     public function index(Request $request)
     {
         $query = Product::with('thumbnail');

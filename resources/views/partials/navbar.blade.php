@@ -11,29 +11,13 @@
                 <h2 class="h5 fw-bold m-0 d-none d-sm-block text-dark">SimGrosir B2B</h2>
             </div>
 
-            <!-- Search Bar (Desktop) -->
-            <div class="d-none d-md-flex flex-fill mx-4" style="max-width: 600px;">
-                <div class="search-box w-100 d-flex align-items-center rounded-3 overflow-hidden" style="height: 44px;">
-                    <span class="material-symbols-outlined text-secondary px-3" style="color: #616e89;">search</span>
-                    <input type="text" class="form-control border-0 shadow-none bg-transparent"
-                        placeholder="Search by SKU, Operator, or Plan...">
-                    <button class="btn btn-sm btn-light fw-semibold text-secondary me-1"
-                        style="background-color: #e5e7eb; color: #616e89;">Operators</button>
-                </div>
-            </div>
-
             <!-- Right Actions -->
             <div class="d-flex align-items-center gap-3">
                 <div class="d-none d-lg-flex align-items-center gap-4 me-2">
+                    <a href="/" class="text-decoration-none fw-medium" style="color: #616e89;">Beranda</a>
                     <a href="/catalog" class="text-decoration-none fw-medium" style="color: #616e89;">Catalog</a>
-                    <a href="#" class="text-decoration-none fw-medium" style="color: #616e89;">Bulk Order</a>
-                    <a href="#" class="text-decoration-none fw-medium" style="color: #616e89;">Partners</a>
+                    <a href="/orders" class="text-decoration-none fw-medium" style="color: #616e89;">Order</a>
                 </div>
-
-                <button class="btn btn-primary d-none d-sm-flex align-items-center fw-bold shadow-sm"
-                    style="height: 40px;">
-                    Quick Order
-                </button>
 
                 <div class="d-flex gap-2">
                     @auth

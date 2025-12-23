@@ -77,6 +77,7 @@ use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\RoleController as AdminRoleController;
 use App\Http\Controllers\Admin\PermissionController as AdminPermissionController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 
 // Admin Routes
 Route::prefix('admin')->middleware(['auth'])->group(function () {
@@ -90,4 +91,5 @@ Route::prefix('admin')->middleware(['auth'])->group(function () {
     Route::patch('orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('admin.orders.update-status');
     Route::resource('roles', AdminRoleController::class)->names('admin.roles');
     Route::resource('permissions', AdminPermissionController::class)->only(['index', 'store', 'destroy'])->names('admin.permissions');
+    Route::resource('users', AdminUserController::class)->only(['index', 'edit', 'update'])->names('admin.users');
 });

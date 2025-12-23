@@ -10,6 +10,11 @@ use Illuminate\Support\Facades\DB;
 
 class RoleController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:roles-manage');
+    }
+
     public function index()
     {
         $roles = Role::with('permissions')->get();

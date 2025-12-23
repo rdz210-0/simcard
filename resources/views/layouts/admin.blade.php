@@ -81,6 +81,21 @@
             font-size: 20px;
         }
 
+        .nav-link-admin.nested {
+            padding-left: 3rem;
+            font-size: 0.8rem;
+        }
+
+        .nav-link-admin .arrow-icon {
+            margin-left: auto;
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+
+        .nav-link-admin[aria-expanded="true"] .arrow-icon {
+            transform: rotate(180deg);
+        }
+
         .sidebar-footer {
             padding: 1rem;
             border-top: 1px solid #e5e7eb;
@@ -194,6 +209,19 @@
             border: 1px solid #e5e7eb;
             border-radius: 0.75rem;
             overflow: hidden;
+        }
+
+        .collapse:not(.show) {
+            display: none !important;
+            visibility: visible !important;
+        }
+
+        .collapse {
+            visibility: visible !important;
+        }
+
+        .collapse.show {
+            display: block;
         }
 
         .admin-table thead {
@@ -329,20 +357,38 @@
                     <span class="material-symbols-outlined">description</span>
                     Laporan
                 </a>
-                <a href="{{ route('admin.roles.index') }}"
-                    class="nav-link-admin {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">security</span>
-                    Roles
-                </a>
-                <a href="{{ route('admin.permissions.index') }}"
-                    class="nav-link-admin {{ request()->routeIs('admin.permissions.*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">key</span>
-                    Permissions
-                </a>
-                <a href="#" class="nav-link-admin">
-                    <span class="material-symbols-outlined">settings</span>
-                    Pengaturan
-                </a>
+
+                <!-- Settings/Pengaturan at the bottom (Expanded Upwards) -->
+                <div class="mt-auto pt-2">
+                    <div class="collapse {{ request()->routeIs(['admin.users.*', 'admin.roles.*', 'admin.permissions.*']) ? 'show' : '' }}"
+                        id="settingsCollapse">
+                        <div class="d-flex flex-column gap-1 pb-1">
+                            <a href="{{ route('admin.users.index') }}"
+                                class="nav-link-admin nested {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+                                <span class="material-symbols-outlined">manage_accounts</span>
+                                Manajemen User
+                            </a>
+                            <a href="{{ route('admin.roles.index') }}"
+                                class="nav-link-admin nested {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
+                                <span class="material-symbols-outlined">security</span>
+                                Roles
+                            </a>
+                            <a href="{{ route('admin.permissions.index') }}"
+                                class="nav-link-admin nested {{ request()->routeIs('admin.permissions.*') ? 'active' : '' }}">
+                                <span class="material-symbols-outlined">key</span>
+                                Permissions
+                            </a>
+                        </div>
+                    </div>
+                    <a href="#settingsCollapse"
+                        class="nav-link-admin {{ request()->routeIs(['admin.users.*', 'admin.roles.*', 'admin.permissions.*']) ? 'active' : '' }}"
+                        data-bs-toggle="collapse" role="button"
+                        aria-expanded="{{ request()->routeIs(['admin.users.*', 'admin.roles.*', 'admin.permissions.*']) ? 'true' : 'false' }}">
+                        <span class="material-symbols-outlined">settings</span>
+                        Pengaturan
+                        <span class="material-symbols-outlined arrow-icon">expand_less</span>
+                    </a>
+                </div>
             </nav>
 
             <div class="sidebar-footer">

@@ -49,43 +49,50 @@
                 <div class="bg-white dark:bg-card-dark rounded-xl border border-[#dbdde6] dark:border-gray-800 shadow-sm overflow-hidden">
                     <div class="border-b border-[#dbdde6] dark:border-gray-800 overflow-x-auto">
                         <div class="flex w-max min-w-full px-4">
-                            <button class="relative px-4 py-4 text-sm font-bold text-primary border-b-[3px] border-primary transition-colors whitespace-nowrap">
-                                Semua
-                            </button>
-                            <button class="relative px-4 py-4 text-sm font-medium text-text-sub dark:text-gray-400 border-b-[3px] border-transparent hover:text-text-main dark:hover:text-white transition-colors whitespace-nowrap">
-                                Belum Bayar
-                            </button>
-                            <button class="relative px-4 py-4 text-sm font-medium text-text-sub dark:text-gray-400 border-b-[3px] border-transparent hover:text-text-main dark:hover:text-white transition-colors whitespace-nowrap">
-                                Dikemas
-                            </button>
-                            <button class="relative px-4 py-4 text-sm font-medium text-text-sub dark:text-gray-400 border-b-[3px] border-transparent hover:text-text-main dark:hover:text-white transition-colors whitespace-nowrap">
-                                Dikirim
-                            </button>
-                            <button class="relative px-4 py-4 text-sm font-medium text-text-sub dark:text-gray-400 border-b-[3px] border-transparent hover:text-text-main dark:hover:text-white transition-colors whitespace-nowrap">
-                                Selesai
-                            </button>
-                            <button class="relative px-4 py-4 text-sm font-medium text-text-sub dark:text-gray-400 border-b-[3px] border-transparent hover:text-text-main dark:hover:text-white transition-colors whitespace-nowrap">
-                                Dibatalkan
-                            </button>
+                            @php
+                                $currentStatus = request('status');
+                                $tabs = [
+                                    '' => 'Semua',
+                                    'pending' => 'Belum Bayar',
+                                    'packed' => 'Dikemas',
+                                    'shipped' => 'Dikirim',
+                                    'paid' => 'Selesai',
+                                    'cancelled' => 'Dibatalkan',
+                                ];
+                            @endphp
+                            @foreach($tabs as $val => $label)
+                                <a href="{{ route('orders.index', array_merge(request()->query(), ['status' => $val, 'page' => 1])) }}" 
+                                   class="relative px-4 py-4 text-sm {{ $currentStatus == $val ? 'font-bold text-primary border-b-[3px] border-primary' : 'font-medium text-text-sub dark:text-gray-400 border-b-[3px] border-transparent hover:text-text-main dark:hover:text-white' }} transition-colors whitespace-nowrap">
+                                    {{ $label }}
+                                </a>
+                            @endforeach
                         </div>
                     </div>
 
-                    <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1.5fr_1fr] gap-4 bg-background-light/50 dark:bg-black/20">
+                    <form action="{{ route('orders.index') }}" method="GET" class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1.5fr_1fr] gap-4 bg-background-light/50 dark:bg-black/20">
+                        @if(request('status'))
+                            <input type="hidden" name="status" value="{{ request('status') }}">
+                        @endif
                         <div class="relative group">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-text-sub dark:text-gray-500 material-symbols-outlined">search</span>
-                            <input class="w-full bg-white dark:bg-gray-900 border border-[#dbdde6] dark:border-gray-700 rounded-lg h-11 pl-10 pr-4 text-sm text-text-main dark:text-white placeholder:text-text-sub focus:ring-1 focus:ring-primary focus:border-primary" placeholder="Cari No. Invoice atau Nama Produk"/>
+                            <input name="search" value="{{ request('search') }}" class="w-full bg-white dark:bg-gray-900 border border-[#dbdde6] dark:border-gray-700 rounded-lg h-11 pl-10 pr-4 text-sm text-text-main dark:text-white placeholder:text-text-sub focus:ring-1 focus:ring-primary focus:border-primary" placeholder="Cari No. Invoice atau Nama Produk"/>
                         </div>
                         <div class="relative group">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-text-sub dark:text-gray-500 material-symbols-outlined">calendar_today</span>
-                            <input class="w-full bg-white dark:bg-gray-900 border border-[#dbdde6] dark:border-gray-700 rounded-lg h-11 pl-10 pr-4 text-sm text-text-main dark:text-white placeholder:text-text-sub focus:ring-1 focus:ring-primary focus:border-primary" placeholder="Semua Tanggal"/>
+                            <input type="date" name="date" value="{{ request('date') }}" class="w-full bg-white dark:bg-gray-900 border border-[#dbdde6] dark:border-gray-700 rounded-lg h-11 pl-10 pr-4 text-sm text-text-main dark:text-white placeholder:text-text-sub focus:ring-1 focus:ring-primary focus:border-primary" placeholder="Semua Tanggal"/>
                         </div>
-                        <div class="flex justify-end">
-                            <button class="w-full md:w-auto flex items-center justify-center gap-2 bg-white dark:bg-gray-800 border border-[#dbdde6] dark:border-gray-700 text-text-main dark:text-white font-medium text-sm rounded-lg px-4 h-11 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                        <div class="flex justify-end gap-2">
+                            @if(request()->anyFilled(['search', 'date']))
+                                <a href="{{ route('orders.index', ['status' => request('status')]) }}" class="flex items-center justify-center bg-gray-100 dark:bg-gray-800 border border-[#dbdde6] dark:border-gray-700 text-text-main dark:text-white font-medium text-sm rounded-lg px-4 h-11 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                                    Reset
+                                </a>
+                            @endif
+                            <button type="submit" class="w-full md:w-auto flex items-center justify-center gap-2 bg-primary dark:bg-primary text-white font-medium text-sm rounded-lg px-6 h-11 hover:bg-primary-dark transition-colors">
                                 <span class="material-symbols-outlined text-[20px]">filter_list</span>
                                 Filter
                             </button>
                         </div>
-                    </div>
+                    </form>
 
                     <div class="flex flex-col divide-y divide-[#dbdde6] dark:divide-gray-800">
                         @forelse($orders as $order)
@@ -173,7 +180,7 @@
                                 Menampilkan <span class="font-semibold text-text-main dark:text-white">{{ $orders->firstItem() }}-{{ $orders->lastItem() }}</span> dari <span class="font-semibold text-text-main dark:text-white">{{ $orders->total() }}</span> pesanan
                             </p>
                             <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-                                {{ $orders->links() }}
+                                {{ $orders->appends(request()->query())->links() }}
                             </div>
                         </div>
                     @endif

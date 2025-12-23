@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\UserAddress;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -24,6 +25,7 @@ class ProfileController extends Controller
             'phone' => 'required|string|max:20|unique:users,phone,' . $user->id,
             'date_of_birth' => 'nullable|date',
             'gender' => 'nullable|in:male,female',
+            'profile_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $user->update([
@@ -31,12 +33,26 @@ class ProfileController extends Controller
             'phone' => $request->phone,
         ]);
 
+        $profileData = [
+            'date_of_birth' => $request->date_of_birth,
+            'gender' => $request->gender,
+        ];
+
+        if ($request->hasFile('profile_photo')) {
+            $profile = $user->profile;
+
+            // Delete old photo if exists
+            if ($profile && $profile->profile_photo) {
+                Storage::disk('public')->delete($profile->profile_photo);
+            }
+
+            $path = $request->file('profile_photo')->store('profile_photos', 'public');
+            $profileData['profile_photo'] = $path;
+        }
+
         $user->profile()->updateOrCreate(
             ['user_id' => $user->id],
-            [
-                'date_of_birth' => $request->date_of_birth,
-                'gender' => $request->gender,
-            ]
+            $profileData
         );
 
         return back()->with('success', 'Profil berhasil diperbarui.');
