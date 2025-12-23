@@ -14,9 +14,20 @@
             <!-- Right Actions -->
             <div class="d-flex align-items-center gap-3">
                 <div class="d-none d-lg-flex align-items-center gap-4 me-2">
-                    <a href="/" class="text-decoration-none fw-medium" style="color: #616e89;">Beranda</a>
-                    <a href="/catalog" class="text-decoration-none fw-medium" style="color: #616e89;">Catalog</a>
-                    <a href="/orders" class="text-decoration-none fw-medium" style="color: #616e89;">Order</a>
+                    <a href="/" class="text-decoration-none fw-medium {{ request()->is('/') ? 'text-primary' : '' }}"
+                        style="color: #616e89;">Beranda</a>
+                    <a href="/catalog"
+                        class="text-decoration-none fw-medium {{ request()->is('catalog*') ? 'text-primary' : '' }}"
+                        style="color: #616e89;">Catalog</a>
+                    <a href="/orders"
+                        class="text-decoration-none fw-medium {{ request()->is('orders*') ? 'text-primary' : '' }}"
+                        style="color: #616e89;">Order</a>
+                    <a href="{{ route('about') }}"
+                        class="text-decoration-none fw-medium {{ request()->is('about*') ? 'text-primary' : '' }}"
+                        style="color: #616e89;">Tentang Kami</a>
+                    <a href="{{ route('contact') }}"
+                        class="text-decoration-none fw-medium {{ request()->is('contact*') ? 'text-primary' : '' }}"
+                        style="color: #616e89;">Hubungi Kami</a>
                 </div>
 
                 <div class="d-flex gap-2">

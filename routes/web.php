@@ -16,6 +16,8 @@ use Illuminate\Support\Facades\Mail;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog');
 Route::get('/products/{slug}', [CatalogController::class, 'show'])->name('products.show');
 Route::middleware(['auth'])->group(function () {

@@ -202,136 +202,62 @@
             </div>
 
             <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-4">
-                <!-- Product 1 -->
-                <div class="col">
-                    <div class="product-card rounded-xl overflow-hidden d-flex flex-column h-100">
-                        <div class="position-relative bg-white p-4 d-flex align-items-center justify-content-center"
-                            style="aspect-ratio: 16/10;">
-                            <span
-                                class="position-absolute top-0 start-0 m-3 badge bg-danger-subtle text-danger rounded-1 text-uppercase fw-bold"
-                                style="font-size: 10px;">Hot Deal</span>
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA7viOrXNUhbbal_k6xxRHCPSkeWZDIGg29CwzWQ14oOX_hEwyRCBrw7pFCsz9Sh2X3JDcnXzcbtZF6AlpGBkQ5TeAgI3m3IyQYKexhzN6Ie-0v_p_V6wY1bRXRiMKTe1cQQiFehy3Rk7tHqsRckA-b2X7AR0mZo_D0wRnmy7DyV2XYC9b490OAmj_05izoxGnHu3K7qyvMi96-DpuuOQfHt-5mCl8zcOtw10yRxa-ejQWbzLAglJo7hO7RKZsEKruhVXdmaG5mtA"
-                                class="img-fluid" alt="Telkomsel">
-                        </div>
-                        <div class="p-3 d-flex flex-column flex-fill gap-3">
-                            <div>
-                                <div class="small fw-semibold text-secondary mb-1" style="color: #9ca3af !important;">DATA
-                                    PACKAGE</div>
-                                <h3 class="h5 fw-bold text-dark lh-sm">Telkomsel 15GB Internet Sakti</h3>
-                            </div>
-                            <div class="mt-auto d-flex flex-column gap-2 border-top border-dashed pt-3"
-                                style="border-color: #d1d5db !important;">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small text-secondary" style="color: #6b7280 !important;">Unit Price</span>
-                                    <span class="fw-bold">Rp 45.000</span>
+                @foreach ($products as $product)
+                    <div class="col">
+                        <div class="product-card rounded-xl overflow-hidden d-flex flex-column h-100">
+                            <a href="{{ route('products.show', $product->slug) }}" class="text-decoration-none">
+                                <div class="position-relative bg-white p-4 d-flex align-items-center justify-content-center"
+                                    style="aspect-ratio: 16/10;">
+                                    @if ($product->thumbnail)
+                                        <img src="{{ asset($product->thumbnail->file_path) }}" class="img-fluid"
+                                            alt="{{ $product->name }}" style="max-height: 120px; object-fit: contain;">
+                                    @else
+                                        <div class="bg-light d-flex align-items-center justify-content-center w-100 h-100">
+                                            <span class="material-symbols-outlined fs-1 text-secondary">image</span>
+                                        </div>
+                                    @endif
                                 </div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small text-secondary" style="color: #6b7280 !important;">MOQ</span>
-                                    <span class="badge bg-light text-dark fw-medium border">1 Box (50pcs)</span>
+                            </a>
+                            <div class="p-3 d-flex flex-column flex-fill gap-3">
+                                <div>
+                                    <div class="small fw-semibold text-secondary mb-1" style="color: #9ca3af !important;">
+                                        {{ strtoupper($product->operator ?? 'PRODUCT') }}
+                                    </div>
+                                    <h3 class="h5 fw-bold text-dark lh-sm">
+                                        <a href="{{ route('products.show', $product->slug) }}"
+                                            class="text-decoration-none text-dark hover-primary">
+                                            {{ $product->name }}
+                                        </a>
+                                    </h3>
                                 </div>
-                            </div>
-                            <button class="btn btn-primary fw-semibold w-100">Add to Quote</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 2 -->
-                <div class="col">
-                    <div class="product-card rounded-xl overflow-hidden d-flex flex-column h-100">
-                        <div class="position-relative bg-white p-4 d-flex align-items-center justify-content-center"
-                            style="aspect-ratio: 16/10;">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMuPMdxsWI4ROBaWtfuTVA7mZj8PPY06azJInZZHR03P-6q66ZclCg1uVm3r_pHeK-DCk7iKeMzgNgcjNce_VNk4GJiqFdtxUMyWLvyRkws_q9FPyuMhvb05jnEJvOmNTNoQ4n9CZermIIzlzX0s_f8NLJ-Sxj0nux8zoHgv2UtzL-_DNxelJXmCqNiAGRtCVypDktHKJN7_9ntRdCtyJJn75lYtWS6vMEW3PNPHeB9jMxdjBIV3Fq-AIDbsgn5E4DuTSMiCV2A9M"
-                                class="img-fluid" alt="Indosat">
-                        </div>
-                        <div class="p-3 d-flex flex-column flex-fill gap-3">
-                            <div>
-                                <div class="small fw-semibold text-secondary mb-1" style="color: #9ca3af !important;">
-                                    STARTER PACK</div>
-                                <h3 class="h5 fw-bold text-dark lh-sm">Indosat Freedom Internet 8GB</h3>
-                            </div>
-                            <div class="mt-auto d-flex flex-column gap-2 border-top border-dashed pt-3"
-                                style="border-color: #d1d5db !important;">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small text-secondary" style="color: #6b7280 !important;">Unit Price</span>
-                                    <span class="fw-bold">Rp 32.500</span>
+                                <div class="mt-auto d-flex flex-column gap-2 border-top border-dashed pt-3"
+                                    style="border-color: #d1d5db !important;">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="small text-secondary" style="color: #6b7280 !important;">Unit
+                                            Price</span>
+                                        <span class="fw-bold">Rp {{ number_format($product->base_price, 0, ',', '.') }}</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="small text-secondary" style="color: #6b7280 !important;">Stock</span>
+                                        <span
+                                            class="badge {{ $product->stock > 0 ? 'bg-light text-dark' : 'bg-danger-subtle text-danger' }} fw-medium border">
+                                            {{ $product->stock > 0 ? $product->stock . ' pcs' : 'Out of Stock' }}
+                                        </span>
+                                    </div>
                                 </div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small text-secondary" style="color: #6b7280 !important;">MOQ</span>
-                                    <span class="badge bg-light text-dark fw-medium border">1 Box (25pcs)</span>
-                                </div>
+                                <a href="{{ route('products.show', $product->slug) }}"
+                                    class="btn btn-outline-primary fw-semibold w-100">
+                                    View Details
+                                </a>
                             </div>
-                            <button class="btn btn-outline-primary fw-semibold w-100">Add to Cart</button>
                         </div>
                     </div>
-                </div>
-
-                <!-- Product 3 -->
-                <div class="col">
-                    <div class="product-card rounded-xl overflow-hidden d-flex flex-column h-100">
-                        <div class="position-relative bg-white p-4 d-flex align-items-center justify-content-center"
-                            style="aspect-ratio: 16/10;">
-                            <span
-                                class="position-absolute top-0 start-0 m-3 badge bg-success-subtle text-success rounded-1 text-uppercase fw-bold"
-                                style="font-size: 10px;">In Stock</span>
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSrFu-G9gzBIn1uWQmN0J62xYz-agkAcCep97ZcQ0krdLMywnZPQR8khDb4D6bv3rTA5sHQpVEQlM-33RLMetaOgZTyl0PjiZcCIsyp_YbsaqVfQKtiCQVSsCaoWdvO8_41nNI3pBovxHdoKLoHOWlHLFT3_PNS9YJjBvs7BdsY_fwj2fbMYUigWceI76rcoL3LHas2s-8g7dnoDhMPlGjrcJnoTl_J-3l25gnVsquxHjJ-ypUAUDpNpXyWF293WnkgoR8kZkbqXw"
-                                class="img-fluid" alt="XL">
-                        </div>
-                        <div class="p-3 d-flex flex-column flex-fill gap-3">
-                            <div>
-                                <div class="small fw-semibold text-secondary mb-1" style="color: #9ca3af !important;">DATA
-                                    VOUCHER</div>
-                                <h3 class="h5 fw-bold text-dark lh-sm">XL Xtra Combo Flex M</h3>
-                            </div>
-                            <div class="mt-auto d-flex flex-column gap-2 border-top border-dashed pt-3"
-                                style="border-color: #d1d5db !important;">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small text-secondary" style="color: #6b7280 !important;">Unit Price</span>
-                                    <span class="fw-bold">Rp 38.000</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small text-secondary" style="color: #6b7280 !important;">MOQ</span>
-                                    <span class="badge bg-light text-dark fw-medium border">Lot (100pcs)</span>
-                                </div>
-                            </div>
-                            <button class="btn btn-outline-primary fw-semibold w-100">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 4 -->
-                <div class="col">
-                    <div class="product-card rounded-xl overflow-hidden d-flex flex-column h-100">
-                        <div class="position-relative bg-white p-4 d-flex align-items-center justify-content-center"
-                            style="aspect-ratio: 16/10;">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcC4LmaV6YNfiWuuhQeW41xe6pJJlQRGEeh3j9NBxlKnMsUvH-EtDuFnlNmIvevH3y2qWvFfpcPut2syZUHLIk23T_ArvRXFs2GeAssR4n1yKcFuLTqlELkeofJNaQZqsl4WhRh9TCtXPMadskf8WThOog6np6e-ZMgb_RO5kKg3d9VqcoEvggc3AOaw--oey4Go4iVBixnJbEI-2OYdpxdbJv6X0Sao_HQ85xTpDQYdIKwthWw4NqazXEAicUexG1KyByDHw7IdY"
-                                class="img-fluid" alt="Smartfren">
-                        </div>
-                        <div class="p-3 d-flex flex-column flex-fill gap-3">
-                            <div>
-                                <div class="small fw-semibold text-secondary mb-1" style="color: #9ca3af !important;">
-                                    UNLIMITED</div>
-                                <h3 class="h5 fw-bold text-dark lh-sm">Smartfren Unlimited Nonstop</h3>
-                            </div>
-                            <div class="mt-auto d-flex flex-column gap-2 border-top border-dashed pt-3"
-                                style="border-color: #d1d5db !important;">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small text-secondary" style="color: #6b7280 !important;">Unit Price</span>
-                                    <span class="fw-bold">Rp 28.000</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small text-secondary" style="color: #6b7280 !important;">MOQ</span>
-                                    <span class="badge bg-light text-dark fw-medium border">1 Box (50pcs)</span>
-                                </div>
-                            </div>
-                            <button class="btn btn-outline-primary fw-semibold w-100">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
+                @endforeach
             </div>
 
             <div class="d-flex justify-content-center mt-3">
-                <button class="btn btn-light border px-4 py-2 fw-semibold">View All Products</button>
+                <a href="{{ route('catalog') }}"
+                    class="btn btn-light border px-4 py-2 fw-semibold text-decoration-none">View All Products</a>
             </div>
         </div>
     </section>
