@@ -53,6 +53,7 @@ class CartController extends Controller
         // Ensure user owns this cart item
         if ($cartItem->user_id !== Auth::id()) {
             abort(403);
+            return redirect()->route('cart')->with('error', 'Anda tidak memiliki izin untuk memodifikasi item ini!');
         }
 
         $request->validate([
