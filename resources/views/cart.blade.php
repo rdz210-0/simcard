@@ -36,7 +36,7 @@
                                         <th class="px-4 py-3 border-0" style="width: 50px;"></th>
                                         <th class="px-4 py-3 border-0" style="min-width: 300px;">Produk</th>
                                         <th class="px-4 py-3 border-0" style="min-width: 120px;">Harga Satuan</th>
-                                        <th class="px-4 py-3 border-0" style="min-width: 160px;">Kuantitas</th>
+                                        <th class="px-4 py-3 border-0" style="min-width: 160px;">KuantitaKuantitasz</th>
                                         <th class="px-4 py-3 border-0" style="min-width: 140px;">Total Harga</th>
                                         <th class="px-4 py-3 border-0 text-center" style="width: 80px;">Aksi</th>
                                     </tr>
@@ -158,17 +158,18 @@
                     <div class="d-flex flex-column gap-4">
                         <div class="d-flex justify-content-between align-items-end">
                             <span class="fw-bold text-dark">Total Belanja</span>
-                            <span class="h4 fw-bold text-primary mb-0 lh-1">Rp {{ number_format($total, 0, ',', '.') }}</span>
+                            <span class="h4 fw-bold text-primary mb-0 lh-1">Rp
+                                {{ number_format($total, 0, ',', '.') }}</span>
                         </div>
 
                         @if($cartItems->count() > 0)
-                        <a href="{{ route('checkout') }}"
-                            class="btn btn-primary w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2 shadow-sm text-decoration-none">
-                            <span>Lanjut ke Pembayaran</span>
-                            <span class="material-symbols-outlined fs-5">arrow_forward</span>
-                        </a>
+                            <a href="{{ route('checkout') }}"
+                                class="btn btn-primary w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2 shadow-sm text-decoration-none">
+                                <span>Lanjut ke Pembayaran</span>
+                                <span class="material-symbols-outlined fs-5">arrow_forward</span>
+                            </a>
                         @else
-                        <button class="btn btn-primary w-100 py-2 fw-bold" disabled>Lanjut ke Pembayaran</button>
+                            <button class="btn btn-primary w-100 py-2 fw-bold" disabled>Lanjut ke Pembayaran</button>
                         @endif
 
                         <p class="text-center small text-secondary mb-0" style="font-size: 0.75rem;">
