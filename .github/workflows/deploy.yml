@@ -22,9 +22,8 @@ jobs:
 
       - name: Deploy ke Production
         run: |
-          ssh -i ~/.ssh/id_ed25519 -p s << 'EOF'
+          ssh -i ~/.ssh/id_ed25519 -p << 'EOF'
             cd laravel/dbdev-simcard-taw
             git pull origin main
             php artisan optimize:clear
-            npm run build
           EOF
