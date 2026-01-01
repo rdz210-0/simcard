@@ -36,7 +36,7 @@
                                         <th class="px-4 py-3 border-0" style="width: 50px;"></th>
                                         <th class="px-4 py-3 border-0" style="min-width: 300px;">Produk</th>
                                         <th class="px-4 py-3 border-0" style="min-width: 120px;">Harga Satuan</th>
-                                        <th class="px-4 py-3 border-0" style="min-width: 160px;">KuantitaKuantitas</th>
+                                        <th class="px-4 py-3 border-0" style="min-width: 160px;">Kuantitas</th>
                                         <th class="px-4 py-3 border-0" style="min-width: 140px;">Total Harga</th>
                                         <th class="px-4 py-3 border-0 text-center" style="width: 80px;">Aksi</th>
                                     </tr>
