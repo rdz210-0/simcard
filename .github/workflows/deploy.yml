@@ -26,5 +26,6 @@ jobs:
             cd laravel/dbdev-simcard-taw
             git pull origin main
             php artisan optimize:clear
+            npm install
             npm run build
           EOF
